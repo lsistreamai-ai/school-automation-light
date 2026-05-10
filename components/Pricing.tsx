@@ -1,19 +1,22 @@
 const plans = [
   {
     name: 'Starter',
-    price: 'HK$30K',
+    price: 'HK$3,000',
+    period: '/month',
     description: 'For schools starting with automation',
     features: [
       '3 automation workflows',
       'Up to 500 students',
       'Email support',
       'Basic training included',
+      'Cloud hosting included',
     ],
     highlighted: false,
   },
   {
     name: 'School',
-    price: 'HK$60K',
+    price: 'HK$6,000',
+    period: '/month',
     description: 'Most popular for primary & secondary',
     features: [
       '10 automation workflows',
@@ -21,20 +24,22 @@ const plans = [
       'Priority support',
       'Full teacher training',
       'Custom integrations',
+      'Cloud hosting included',
     ],
     highlighted: true,
   },
   {
-    name: 'Enterprise',
-    price: 'HK$120K',
-    description: 'For school groups & chains',
+    name: 'On-Premise',
+    price: 'HK$12,000',
+    period: 'one-time',
+    description: 'Local deployment for data privacy',
     features: [
       'All 10+ workflows',
-      'Multiple schools',
-      'Dedicated support',
-      'On-site training',
-      'Custom development',
-      '1-year warranty',
+      'Unlimited students',
+      'Lifetime license',
+      'Local server deployment',
+      'Full source code access',
+      'Hardware not included',
     ],
     highlighted: false,
   },
@@ -48,7 +53,7 @@ export default function Pricing() {
           Simple, Transparent Pricing
         </h2>
         <p className="text-sm sm:text-base text-slate-600 text-center mb-10 sm:mb-12 px-2">
-          One-time investment. No subscriptions. Your school owns everything.
+          Cloud subscription or one-time local deployment. Your choice.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -63,14 +68,16 @@ export default function Pricing() {
             >
               {plan.highlighted && (
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-bold rounded-full">
-                  RECOMMENDED
+                  MOST POPULAR
                 </div>
               )}
               
               <div className="text-center mb-6">
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">{plan.name}</h3>
-                <div className="text-3xl sm:text-4xl font-bold text-slate-900">{plan.price}</div>
-                <div className="text-sm text-slate-500">one-time</div>
+                <div className="flex items-baseline justify-center gap-1">
+                  <span className="text-3xl sm:text-4xl font-bold text-slate-900">{plan.price}</span>
+                  <span className="text-sm text-slate-500">{plan.period}</span>
+                </div>
                 <p className="text-xs sm:text-sm text-slate-600 mt-2">{plan.description}</p>
               </div>
 
@@ -91,15 +98,20 @@ export default function Pricing() {
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-900'
                 }`}
               >
-                {plan.highlighted ? 'Most Popular' : 'Get Started'}
+                {plan.highlighted ? 'Get Started' : 'Contact Us'}
               </a>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-slate-500 text-sm mt-8 px-4">
-          💡 IT Innovation Lab funding available — schools can get up to HK$1,000,000. We help you apply.
-        </p>
+        <div className="mt-8 text-center">
+          <p className="text-slate-500 text-sm px-4">
+            💡 IT Innovation Lab funding available — schools can get up to HK$1,000,000. We help you apply.
+          </p>
+          <p className="text-slate-400 text-xs mt-2 px-4">
+            On-premise option: Hardware requirements will be assessed based on school size.
+          </p>
+        </div>
       </div>
     </section>
   );
